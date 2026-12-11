@@ -11,10 +11,13 @@ side of over-specifying, rather than under-specifying.
 
 ## PASETO Test Vector Requirements
 
-At minimum, implementors **MUST** verify that the `token` decodes to
-`payload` when `expect-fail` is set to `false`.  If `expect-fail` is set
-to `true`, `payload` **MUST NOT** decode; an error state must be
-the result of such operations (e.g. an exception is thrown).
+When `expect-fail` is `false`, decryption or signature verification **MUST**
+return the exact UTF-8 bytes of the vector's `payload` string. These bytes
+encode a JSON object with unique member names. The smallest valid claims
+payload is `{}`.
+
+When `expect-fail` is `true`, processing the token **MUST** fail. In these
+cases, `"payload": null` means there is no expected plaintext.
 
 When the keys are provided in multiple formats (raw binary OR PEM),
 implementors **MAY** select which test vector is easier to work with.
